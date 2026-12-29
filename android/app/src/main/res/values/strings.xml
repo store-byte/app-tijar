@@ -92,7 +92,8 @@
     <string name="kpi_supplier_debts">ديون الموردين</string>
     <string name="kpi_expenses">المصاريف</string>
     <string name="kpi_income">المداخيل</string>
-    <string name="dashboard_quick_access">الوصول السريع</string>
+    <string name="dashboard_quick_access">الوحدة المتاحة حالياً</string>
+    <string name="dashboard_products_ready_desc">عرض المنتجات النشطة ومتابعة الكميات والأسعار من قاعدة البيانات.</string>
     <string name="dashboard_recent_title">أحدث العمليات</string>
     <string name="dashboard_recent_empty">لا توجد عمليات معروضة بعد. ستظهر البيانات الفعلية هنا بعد ربط الاستعلامات الموثّقة.</string>
 

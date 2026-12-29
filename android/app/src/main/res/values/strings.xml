@@ -78,6 +78,9 @@
 
     <!-- Dashboard -->
     <string name="dashboard_title">لوحة التحكم</string>
+    <string name="dashboard_overview_title">نظرة عامة</string>
+    <string name="dashboard_data_connecting_title">جاري تجهيز البيانات الحقيقية</string>
+    <string name="dashboard_data_connecting_body">لن نعرض أرقاماً تجريبية. ستظهر مؤشرات نشاطك هنا بعد ربط مصادر البيانات والتحقق منها.</string>
     <string name="dashboard_subtitle">ملخص النشاط الفعلي من قاعدة البيانات</string>
     <string name="dashboard_audit_banner_title">وضع التأسيس — المرحلة 2</string>
     <string name="dashboard_audit_banner_body">الأرقام غير معروضة حالياً لتفادي أي بيانات وهمية. سيتم ربط الاستعلامات الحقيقية فور التحقق من تصدير المخطط وصلاحيات الدوال.</string>
@@ -132,6 +135,7 @@
     <string name="module_rpcs_section">الدوال المرتبطة (RPC)</string>
     <string name="module_none">لا يوجد</string>
     <string name="module_empty_state_title">لا توجد بيانات معروضة حالياً</string>
+    <string name="module_activation_message">نعمل على تفعيل هذه الوحدة وربط عملياتها بقاعدة البيانات. لن يتم عرض بيانات وهمية أو حفظ عمليات غير مكتملة.</string>
     <string name="module_empty_state_body">هذا الإطار المعماري حقيقي وجاهز للربط. سيتم تفعيل القراءة والتنفيذ بعد مراجعة تصدير مخطط قاعدة البيانات والتأكد من أسماء الأعمدة ومعاملات الدوال وصلاحيات التنفيذ.</string>
 
     <!-- Profile / Settings -->

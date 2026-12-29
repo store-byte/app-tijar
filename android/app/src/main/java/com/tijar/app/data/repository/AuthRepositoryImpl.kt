@@ -1,3 +1,4 @@
+
 package com.tijar.app.data.repository
 
 import com.tijar.app.core.error.AppError
@@ -28,101 +29,160 @@ class AuthRepositoryImpl(
 
     override val sessionState: Flow<SessionState>
         get() {
-            val client = supabaseClient ?: return flowOf(SessionState.Unconfigured)
+            val client = supabaseClient
+                ?: return flowOf(SessionState.Unconfigured)
+
             return client.auth.sessionStatus.map { status ->
                 when (status) {
-                    is SessionStatus.Initializing -> SessionState.Initializing
+                    is SessionStatus.Initializing ->
+                        SessionState.Initializing
+
                     is SessionStatus.Authenticated -> {
                         val user = status.session.user
+
                         if (user != null) {
-                            SessionState.Authenticated(AuthUser(id = user.id, email = user.email))
+                            SessionState.Authenticated(
+                                AuthUser(
+                                    id = user.id,
+                                    email = user.email
+                                )
+                            )
                         } else {
                             SessionState.NotAuthenticated
                         }
                     }
-                    is SessionStatus.NotAuthenticated -> SessionState.NotAuthenticated
-                    is SessionStatus.RefreshFailure -> SessionState.SessionExpired
+
+                    is SessionStatus.NotAuthenticated ->
+                        SessionState.NotAuthenticated
+
+                    is SessionStatus.RefreshFailure ->
+                        SessionState.SessionExpired
                 }
             }
         }
 
-    override suspend fun signInWithEmail(email: String, password: String): Result<AuthUser> {
+    override suspend fun signInWithEmail(
+        email: String,
+        password: String
+    ): Result<AuthUser> {
         val client = supabaseClient
-            ?: return Result.failure(AppErrorException(AppError.ConfigurationMissing))
+            ?: return Result.failure(
+                AppErrorException(AppError.ConfigurationMissing)
+            )
 
         return try {
             client.auth.signInWith(Email) {
                 this.email = email.trim()
                 this.password = password
             }
+
             val user = client.auth.currentUserOrNull()
-                ?: return Result.failure(AppErrorException(AppError.Unauthorized))
-            Result.success(AuthUser(id = user.id, email = user.email))
+                ?: return Result.failure(
+                    AppErrorException(AppError.Unauthorized)
+                )
+
+            Result.success(
+                AuthUser(
+                    id = user.id,
+                    email = user.email
+                )
+            )
         } catch (t: Throwable) {
-            Result.failure(AppErrorException(ErrorMapper.map(t)))
+            Result.failure(
+                AppErrorException(ErrorMapper.map(t))
+            )
         }
     }
 
-    override suspend fun signUpWithEmail(email: String, password: String): Result<SignUpOutcome> {
+    override suspend fun signUpWithEmail(
+        email: String,
+        password: String
+    ): Result<SignUpOutcome> {
         val client = supabaseClient
-            ?: return Result.failure(AppErrorException(AppError.ConfigurationMissing))
+            ?: return Result.failure(
+                AppErrorException(AppError.ConfigurationMissing)
+            )
 
         return try {
             client.auth.signUpWith(Email) {
                 this.email = email.trim()
                 this.password = password
+                this.redirectUrl = AUTH_REDIRECT_URL
             }
+
             val activeUser = client.auth.currentUserOrNull()
+
             if (activeUser != null) {
                 Result.success(SignUpOutcome.SIGNED_IN)
             } else {
                 Result.success(SignUpOutcome.CONFIRMATION_REQUIRED)
             }
         } catch (t: Throwable) {
-            Result.failure(AppErrorException(ErrorMapper.map(t)))
+            Result.failure(
+                AppErrorException(ErrorMapper.map(t))
+            )
         }
     }
 
-    override suspend fun sendPasswordResetEmail(email: String): Result<Unit> {
+    override suspend fun sendPasswordResetEmail(
+        email: String
+    ): Result<Unit> {
         val client = supabaseClient
-            ?: return Result.failure(AppErrorException(AppError.ConfigurationMissing))
+            ?: return Result.failure(
+                AppErrorException(AppError.ConfigurationMissing)
+            )
 
         return try {
             client.auth.resetPasswordForEmail(
                 email = email.trim(),
                 redirectUrl = PASSWORD_RESET_REDIRECT_URL
             )
+
             Result.success(Unit)
         } catch (t: Throwable) {
-            Result.failure(AppErrorException(ErrorMapper.map(t)))
+            Result.failure(
+                AppErrorException(ErrorMapper.map(t))
+            )
         }
     }
 
     override suspend fun refreshSession(): Result<Unit> {
         val client = supabaseClient
-            ?: return Result.failure(AppErrorException(AppError.ConfigurationMissing))
+            ?: return Result.failure(
+                AppErrorException(AppError.ConfigurationMissing)
+            )
 
         return try {
             client.auth.refreshCurrentSession()
             Result.success(Unit)
         } catch (t: Throwable) {
-            Result.failure(AppErrorException(ErrorMapper.map(t)))
+            Result.failure(
+                AppErrorException(ErrorMapper.map(t))
+            )
         }
     }
 
     override suspend fun signOut(): Result<Unit> {
         val client = supabaseClient
-            ?: return Result.failure(AppErrorException(AppError.ConfigurationMissing))
+            ?: return Result.failure(
+                AppErrorException(AppError.ConfigurationMissing)
+            )
 
         return try {
             client.auth.signOut()
             Result.success(Unit)
         } catch (t: Throwable) {
-            Result.failure(AppErrorException(ErrorMapper.map(t)))
+            Result.failure(
+                AppErrorException(ErrorMapper.map(t))
+            )
         }
     }
 
     companion object {
-        private const val PASSWORD_RESET_REDIRECT_URL = "com.tijar.app://auth-callback"
+        private const val AUTH_REDIRECT_URL =
+            "com.tijar.app://auth-callback"
+
+        private const val PASSWORD_RESET_REDIRECT_URL =
+            AUTH_REDIRECT_URL
     }
 }

@@ -166,4 +166,13 @@
     <string name="error_email_not_confirmed">لم يتم تأكيد البريد الإلكتروني بعد.</string>
     <string name="error_invalid_credentials">البريد الإلكتروني أو كلمة المرور غير صحيحة.</string>
     <string name="error_user_exists">هذا البريد الإلكتروني مسجّل بالفعل.</string>
+    <string name="products_no_business">لا يوجد نشاط تجاري مرتبط بهذا الحساب.</string>
+    <string name="products_choose_business">اختر النشاط التجاري</string>
+    <string name="products_empty">لا توجد منتجات نشطة في هذا النشاط حالياً.</string>
+    <string name="products_count">عدد المنتجات: %1$d</string>
+    <string name="products_barcode">الباركود: %1$s</string>
+    <string name="products_stock">المخزون: %1$.2f %2$s</string>
+    <string name="products_price">ثمن البيع: %1$.2f</string>
+    <string name="products_low_stock">المخزون وصل إلى الحد الأدنى أو أقل</string>
+    <string name="action_retry">إعادة المحاولة</string>
 </resources>

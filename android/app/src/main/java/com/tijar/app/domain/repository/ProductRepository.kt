@@ -1,8 +1,18 @@
 package com.tijar.app.domain.repository
 
-/** Read-only product queries; writes remain behind audited server RPC signatures. */
+/** Product operations scoped to a business; backend RLS enforces tenant isolation. */
 interface ProductRepository {
     suspend fun fetchActiveProducts(businessId: String): Result<List<ProductSummary>>
+    suspend fun createProduct(
+        businessId: String,
+        name: String,
+        barcode: String?,
+        purchasePrice: Double,
+        sellingPrice: Double,
+        stockQuantity: Double,
+        minimumStockQuantity: Double,
+        unit: String
+    ): Result<Unit>
 }
 
 data class ProductSummary(

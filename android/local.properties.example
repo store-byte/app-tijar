@@ -1,0 +1,8 @@
+# Copy this file to local.properties (which is git-ignored) and fill in your values.
+# NEVER put a service_role key, database password, or private secret here.
+# Only use your Supabase Project URL and public Publishable / anon key.
+
+sdk.dir=/path/to/your/Android/Sdk
+
+SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY

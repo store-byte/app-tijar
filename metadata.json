@@ -1,0 +1,6 @@
+{
+  "name": "TIJAR",
+  "description": "Business management application for small and medium-sized retail businesses in Morocco.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

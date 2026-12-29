@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">تِجار</string>
+    <string name="app_brand_tagline">إدارة الأعمال التجارية بالتجزئة</string>
+    <string name="currency_mad">د.م.</string>
+
+    <!-- Common -->
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_continue">متابعة</string>
+    <string name="action_sign_out">تسجيل الخروج</string>
+    <string name="loading">جارٍ التحميل...</string>
+    <string name="value_unavailable">—</string>
+    <string name="show_password">إظهار كلمة المرور</string>
+    <string name="hide_password">إخفاء كلمة المرور</string>
+
+    <!-- Languages -->
+    <string name="language_label">اللغة</string>
+    <string name="language_arabic">العربية</string>
+    <string name="language_french">الفرنسية</string>
+
+    <!-- Theme -->
+    <string name="theme_label">المظهر</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+
+    <!-- Config banner -->
+    <string name="config_missing_title">الاتصال بالخادم غير مهيأ</string>
+    <string name="config_missing_body">أضف رابط المشروع والمفتاح العام القابل للنشر داخل ملف local.properties ثم أعد المزامنة. لا تضع مفتاح service_role في التطبيق أبداً.</string>
+    <string name="config_ready_label">مهيأ عبر local.properties</string>
+    <string name="config_missing_label">غير مهيأ</string>
+
+    <!-- Auth -->
+    <string name="auth_login_title">تسجيل الدخول</string>
+    <string name="auth_login_subtitle">ادخل إلى حسابك لإدارة نشاطك التجاري ببيانات حقيقية ومؤمّنة.</string>
+    <string name="auth_signup_title">إنشاء حساب جديد</string>
+    <string name="auth_signup_subtitle">استخدم حساب اختبار مستقل للتطوير ولا تستخدم بيانات حساب الإنتاج.</string>
+    <string name="auth_forgot_title">استعادة كلمة المرور</string>
+    <string name="auth_forgot_subtitle">سنرسل رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني المسجّل.</string>
+    <string name="auth_email_label">البريد الإلكتروني</string>
+    <string name="auth_password_label">كلمة المرور</string>
+    <string name="auth_confirm_password_label">تأكيد كلمة المرور</string>
+    <string name="auth_login_button">دخول</string>
+    <string name="auth_signup_button">إنشاء الحساب</string>
+    <string name="auth_send_reset_button">إرسال رابط الاستعادة</string>
+    <string name="auth_forgot_link">هل نسيت كلمة المرور؟</string>
+    <string name="auth_no_account_link">إنشاء حساب جديد</string>
+    <string name="auth_have_account_link">لديك حساب بالفعل؟ تسجيل الدخول</string>
+    <string name="auth_signup_confirmation">تم إرسال طلب التسجيل. إذا كان تأكيد البريد الإلكتروني مفعلاً في الخادم، يرجى تأكيد بريدك ثم تسجيل الدخول.</string>
+    <string name="auth_reset_sent">إذا كان البريد الإلكتروني مسجلاً، فقد تم إرسال رسالة إعادة تعيين كلمة المرور.</string>
+    <string name="auth_initializing">جارٍ التحقق من الجلسة المحفوظة...</string>
+
+    <!-- Validation -->
+    <string name="validation_email_invalid">يرجى إدخال بريد إلكتروني صحيح.</string>
+    <string name="validation_password_short">يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.</string>
+    <string name="validation_passwords_mismatch">كلمتا المرور غير متطابقتين.</string>
+
+    <!-- Session Expired -->
+    <string name="session_expired_title">انتهت صلاحية الجلسة</string>
+    <string name="session_expired_body">تعذّر تجديد جلسة الدخول. يمكنك إعادة المحاولة أو تسجيل الدخول من جديد.</string>
+    <string name="session_relogin_button">العودة لتسجيل الدخول</string>
+
+    <!-- Business Selection -->
+    <string name="business_select_title">اختيار النشاط التجاري</string>
+    <string name="business_select_subtitle">كل مستخدم معزول عن بيانات الأنشطة الأخرى عبر سياسات الأمان RLS.</string>
+    <string name="business_pending_audit_title">بانتظار مطابقة مخطط قاعدة البيانات</string>
+    <string name="business_pending_audit_body">لم يتم استلام تصدير مخطط الجداول والأعمدة الفعلي بعد. لن يستعلم التطبيق عن أعمدة غير موثّقة ولن يعرض أي متاجر وهمية.</string>
+    <string name="business_continue_overview">متابعة إلى لوحة التحكم</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_dashboard">الرئيسية</string>
+    <string name="nav_sales">المبيعات</string>
+    <string name="nav_products">المنتجات</string>
+    <string name="nav_modules">الوحدات</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">لوحة التحكم</string>
+    <string name="dashboard_subtitle">ملخص النشاط الفعلي من قاعدة البيانات</string>
+    <string name="dashboard_audit_banner_title">وضع التأسيس — المرحلة 2</string>
+    <string name="dashboard_audit_banner_body">الأرقام غير معروضة حالياً لتفادي أي بيانات وهمية. سيتم ربط الاستعلامات الحقيقية فور التحقق من تصدير المخطط وصلاحيات الدوال.</string>
+    <string name="kpi_today_sales">مبيعات اليوم</string>
+    <string name="kpi_month_sales">مبيعات الشهر</string>
+    <string name="kpi_purchases">إجمالي المشتريات</string>
+    <string name="kpi_inventory_value">قيمة المخزون</string>
+    <string name="kpi_customer_debts">ديون الزبناء</string>
+    <string name="kpi_supplier_debts">ديون الموردين</string>
+    <string name="kpi_expenses">المصاريف</string>
+    <string name="kpi_income">المداخيل</string>
+    <string name="dashboard_quick_access">الوصول السريع</string>
+    <string name="dashboard_recent_title">أحدث العمليات</string>
+    <string name="dashboard_recent_empty">لا توجد عمليات معروضة بعد. ستظهر البيانات الفعلية هنا بعد ربط الاستعلامات الموثّقة.</string>
+
+    <!-- Modules Hub -->
+    <string name="modules_title">وحدات النظام</string>
+    <string name="modules_subtitle">جميع وحدات إدارة المتجر وربطها المخطط مع الخادم</string>
+    <string name="status_ready">جاهز</string>
+    <string name="status_schema_pending">بانتظار تدقيق المخطط</string>
+    <string name="status_grants_pending">بانتظار تدقيق الصلاحيات</string>
+
+    <!-- Module Titles & Descriptions -->
+    <string name="module_auth_business_title">المصادقة والأنشطة</string>
+    <string name="module_auth_business_desc">تسجيل الدخول، استعادة كلمة المرور، الجلسات الآمنة، وعزل بيانات المتاجر.</string>
+    <string name="module_dashboard_title">لوحة التحكم</string>
+    <string name="module_dashboard_desc">مؤشرات الأداء المالية والمخزونية المحسوبة من سجلات حقيقية.</string>
+    <string name="module_products_title">المنتجات والمخزون</string>
+    <string name="module_products_desc">إدارة المنتجات، الباركود، التصنيفات، الأرشفة، وتعديلات المخزون.</string>
+    <string name="module_sales_title">المبيعات والفواتير</string>
+    <string name="module_sales_desc">إنشاء الفواتير، الدفع النقدي والآجل والجزئي عبر دالة الخادم المخصصة.</string>
+    <string name="module_purchases_title">المشتريات والموردون</string>
+    <string name="module_purchases_desc">تسجيل المشتريات، تحديث المخزون، وربط ديون الموردين.</string>
+    <string name="module_customers_debts_title">الزبناء وديون الزبناء</string>
+    <string name="module_customers_debts_desc">ملفات الزبناء، أرصدة الديون، وسجل الدفعات الجزئية والكلية.</string>
+    <string name="module_supplier_debts_title">ديون الموردين والدفعات</string>
+    <string name="module_supplier_debts_desc">متابعة مستحقات الموردين وتسديد الديون مع منع الدفع الزائد.</string>
+    <string name="module_expenses_title">المصاريف وتصنيفاتها</string>
+    <string name="module_expenses_desc">إضافة وتعديل وحذف المصاريف وتصنيفها حسب الأبواب المعتمدة.</string>
+    <string name="module_recurring_title">المصاريف الدورية</string>
+    <string name="module_recurring_desc">قوالب شهرية متكررة وتوليد المصاريف المستحقة دون تكرار.</string>
+    <string name="module_income_title">المداخيل</string>
+    <string name="module_income_desc">تسجيل قيود المداخيل وطرق الدفع والتواريخ والملاحظات.</string>
+    <string name="module_reports_title">التقارير وملفات PDF</string>
+    <string name="module_reports_desc">التقارير اليومية والشهرية والفواتير القابلة للطباعة بالعربية والفرنسية.</string>
+    <string name="module_profile_title">الملف الشخصي والإعدادات</string>
+    <string name="module_profile_desc">معلومات الحساب، اللغة والاتجاه، المظهر، وحالة الاتصال.</string>
+
+    <!-- Module Shell -->
+    <string name="module_tables_section">الجداول المرتبطة</string>
+    <string name="module_views_section">العروض المرتبطة (Views)</string>
+    <string name="module_rpcs_section">الدوال المرتبطة (RPC)</string>
+    <string name="module_none">لا يوجد</string>
+    <string name="module_empty_state_title">لا توجد بيانات معروضة حالياً</string>
+    <string name="module_empty_state_body">هذا الإطار المعماري حقيقي وجاهز للربط. سيتم تفعيل القراءة والتنفيذ بعد مراجعة تصدير مخطط قاعدة البيانات والتأكد من أسماء الأعمدة ومعاملات الدوال وصلاحيات التنفيذ.</string>
+
+    <!-- Profile / Settings -->
+    <string name="settings_title">الملف الشخصي والإعدادات</string>
+    <string name="settings_account_section">الحساب</string>
+    <string name="settings_user_email">البريد الإلكتروني</string>
+    <string name="settings_user_id">معرّف المستخدم</string>
+    <string name="settings_not_signed_in">غير مسجّل الدخول</string>
+    <string name="settings_preferences_section">التفضيلات</string>
+    <string name="settings_backend_section">حالة ربط الخادم</string>
+    <string name="settings_supabase_status">إعدادات الاتصال</string>
+    <string name="settings_schema_audit_status">تدقيق المخطط والصلاحيات</string>
+    <string name="settings_schema_audit_pending">بانتظار استلام ملف المخطط</string>
+    <string name="settings_security_note">يتم حفظ رمز الجلسة محلياً باستخدام تشفير Android Keystore مع تعطيل النسخ الاحتياطي التلقائي. لا يضمّن التطبيق أي مفتاح خاص.</string>
+
+    <!-- Errors -->
+    <string name="error_network">تعذّر الاتصال بالخادم. تحقّق من اتصال الإنترنت وحاول مجدداً.</string>
+    <string name="error_unauthorized">بيانات الدخول غير صحيحة أو غير مصرّح بها.</string>
+    <string name="error_session_expired">انتهت صلاحية الجلسة. يرجى تسجيل الدخول من جديد.</string>
+    <string name="error_forbidden">لا تملك صلاحية تنفيذ هذه العملية حسب سياسات الأمان.</string>
+    <string name="error_config_missing">إعدادات الخادم غير مكتملة داخل ملف local.properties.</string>
+    <string name="error_validation">يرجى مراجعة الحقول المدخلة والمحاولة مجدداً.</string>
+    <string name="error_duplicate">تم إيقاف عملية مكررة محتملة للحفاظ على سلامة البيانات.</string>
+    <string name="error_schema_pending">هذه العملية متوقفة مؤقتاً حتى تتم مطابقة مخطط قاعدة البيانات وصلاحيات الدوال.</string>
+    <string name="error_server">حدث خطأ في الخادم أثناء معالجة الطلب.</string>
+    <string name="error_unknown">حدث خطأ غير متوقع. يرجى المحاولة لاحقاً.</string>
+    <string name="error_weak_password">كلمة المرور ضعيفة. اختر كلمة مرور أقوى.</string>
+    <string name="error_email_not_confirmed">لم يتم تأكيد البريد الإلكتروني بعد.</string>
+    <string name="error_invalid_credentials">البريد الإلكتروني أو كلمة المرور غير صحيحة.</string>
+    <string name="error_user_exists">هذا البريد الإلكتروني مسجّل بالفعل.</string>
+</resources>

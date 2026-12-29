@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TIJAR</string>
+    <string name="app_brand_tagline">Gestion commerciale pour commerces de détail</string>
+    <string name="currency_mad">MAD</string>
+
+    <!-- Common -->
+    <string name="action_retry">Réessayer</string>
+    <string name="action_back">Retour</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_continue">Continuer</string>
+    <string name="action_sign_out">Se déconnecter</string>
+    <string name="loading">Chargement...</string>
+    <string name="value_unavailable">—</string>
+    <string name="show_password">Afficher le mot de passe</string>
+    <string name="hide_password">Masquer le mot de passe</string>
+
+    <!-- Languages -->
+    <string name="language_label">Langue</string>
+    <string name="language_arabic">Arabe</string>
+    <string name="language_french">Français</string>
+
+    <!-- Theme -->
+    <string name="theme_label">Apparence</string>
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+
+    <!-- Config banner -->
+    <string name="config_missing_title">Connexion au serveur non configurée</string>
+    <string name="config_missing_body">Ajoutez l’URL du projet et la clé publique publiable dans local.properties puis resynchronisez. N’incluez jamais la clé service_role dans l’application.</string>
+    <string name="config_ready_label">Configuré via local.properties</string>
+    <string name="config_missing_label">Non configuré</string>
+
+    <!-- Auth -->
+    <string name="auth_login_title">Connexion</string>
+    <string name="auth_login_subtitle">Accédez à votre compte pour gérer votre commerce avec des données réelles et sécurisées.</string>
+    <string name="auth_signup_title">Créer un compte</string>
+    <string name="auth_signup_subtitle">Utilisez un compte de test dédié et jamais le compte de production.</string>
+    <string name="auth_forgot_title">Mot de passe oublié</string>
+    <string name="auth_forgot_subtitle">Nous enverrons un lien de réinitialisation à votre adresse e-mail enregistrée.</string>
+    <string name="auth_email_label">Adresse e-mail</string>
+    <string name="auth_password_label">Mot de passe</string>
+    <string name="auth_confirm_password_label">Confirmer le mot de passe</string>
+    <string name="auth_login_button">Se connecter</string>
+    <string name="auth_signup_button">Créer le compte</string>
+    <string name="auth_send_reset_button">Envoyer le lien</string>
+    <string name="auth_forgot_link">Mot de passe oublié ?</string>
+    <string name="auth_no_account_link">Créer un nouveau compte</string>
+    <string name="auth_have_account_link">Déjà inscrit ? Se connecter</string>
+    <string name="auth_signup_confirmation">Demande d’inscription envoyée. Si la confirmation par e-mail est activée, vérifiez votre boîte de réception avant de vous connecter.</string>
+    <string name="auth_reset_sent">Si cette adresse e-mail est enregistrée, un e-mail de réinitialisation a été envoyé.</string>
+    <string name="auth_initializing">Vérification de la session enregistrée...</string>
+
+    <!-- Validation -->
+    <string name="validation_email_invalid">Veuillez saisir une adresse e-mail valide.</string>
+    <string name="validation_password_short">Le mot de passe doit contenir au moins 6 caractères.</string>
+    <string name="validation_passwords_mismatch">Les mots de passe ne correspondent pas.</string>
+
+    <!-- Session Expired -->
+    <string name="session_expired_title">Session expirée</string>
+    <string name="session_expired_body">Impossible de renouveler votre session. Vous pouvez réessayer ou vous reconnecter.</string>
+    <string name="session_relogin_button">Retour à la connexion</string>
+
+    <!-- Business Selection -->
+    <string name="business_select_title">Sélection du commerce</string>
+    <string name="business_select_subtitle">Chaque utilisateur est isolé des autres commerces par les politiques RLS.</string>
+    <string name="business_pending_audit_title">Audit du schéma requis</string>
+    <string name="business_pending_audit_body">L’export SQL réel des tables et colonnes n’a pas encore été fourni. L’application n’interroge aucune colonne supposée et n’affiche aucun commerce fictif.</string>
+    <string name="business_continue_overview">Continuer vers le tableau de bord</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_dashboard">Accueil</string>
+    <string name="nav_sales">Ventes</string>
+    <string name="nav_products">Produits</string>
+    <string name="nav_modules">Modules</string>
+    <string name="nav_settings">Paramètres</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Tableau de bord</string>
+    <string name="dashboard_subtitle">Vue réelle issue de la base de données</string>
+    <string name="dashboard_audit_banner_title">Fondation — Phase 2</string>
+    <string name="dashboard_audit_banner_body">Aucun chiffre n’est affiché afin d’éviter toute donnée simulée. Les requêtes réelles seront activées après vérification du schéma et des droits d’exécution.</string>
+    <string name="kpi_today_sales">Ventes du jour</string>
+    <string name="kpi_month_sales">Ventes du mois</string>
+    <string name="kpi_purchases">Total des achats</string>
+    <string name="kpi_inventory_value">Valeur du stock</string>
+    <string name="kpi_customer_debts">Dettes clients</string>
+    <string name="kpi_supplier_debts">Dettes fournisseurs</string>
+    <string name="kpi_expenses">Dépenses</string>
+    <string name="kpi_income">Revenus</string>
+    <string name="dashboard_quick_access">Accès rapide</string>
+    <string name="dashboard_recent_title">Transactions récentes</string>
+    <string name="dashboard_recent_empty">Aucune transaction affichée pour l’instant. Les données réelles apparaîtront après validation des requêtes.</string>
+
+    <!-- Modules Hub -->
+    <string name="modules_title">Modules</string>
+    <string name="modules_subtitle">Ensemble des modules métier et leur correspondance serveur</string>
+    <string name="status_ready">Prêt</string>
+    <string name="status_schema_pending">Schéma en attente</string>
+    <string name="status_grants_pending">Droits en attente</string>
+
+    <!-- Module Titles & Descriptions -->
+    <string name="module_auth_business_title">Authentification et commerces</string>
+    <string name="module_auth_business_desc">Connexion, réinitialisation, sessions sécurisées et isolation des commerces.</string>
+    <string name="module_dashboard_title">Tableau de bord</string>
+    <string name="module_dashboard_desc">Indicateurs financiers et de stock calculés depuis les données réelles.</string>
+    <string name="module_products_title">Produits et stock</string>
+    <string name="module_products_desc">Produits, codes-barres, catégories, archivage et ajustements de stock.</string>
+    <string name="module_sales_title">Ventes et factures</string>
+    <string name="module_sales_desc">Création de factures, paiements comptant, crédit et partiels via RPC.</string>
+    <string name="module_purchases_title">Achats et fournisseurs</string>
+    <string name="module_purchases_desc">Achats, mise à jour du stock et suivi des dettes fournisseurs.</string>
+    <string name="module_customers_debts_title">Clients et dettes clients</string>
+    <string name="module_customers_debts_desc">Fiches clients, soldes de dettes et historique des règlements.</string>
+    <string name="module_supplier_debts_title">Dettes fournisseurs</string>
+    <string name="module_supplier_debts_desc">Suivi des dus fournisseurs et règlements sans surpaiement.</string>
+    <string name="module_expenses_title">Dépenses et catégories</string>
+    <string name="module_expenses_desc">Création, modification et suppression des dépenses par catégorie.</string>
+    <string name="module_recurring_title">Dépenses récurrentes</string>
+    <string name="module_recurring_desc">Modèles mensuels et génération des échéances sans doublon.</string>
+    <string name="module_income_title">Revenus</string>
+    <string name="module_income_desc">Enregistrement des entrées, modes de paiement, dates et notes.</string>
+    <string name="module_reports_title">Rapports et PDF</string>
+    <string name="module_reports_desc">Rapports quotidiens/mensuels et factures imprimables AR/FR.</string>
+    <string name="module_profile_title">Profil et paramètres</string>
+    <string name="module_profile_desc">Compte utilisateur, langue et direction, thème et état de connexion.</string>
+
+    <!-- Module Shell -->
+    <string name="module_tables_section">Tables associées</string>
+    <string name="module_views_section">Vues associées</string>
+    <string name="module_rpcs_section">Fonctions RPC associées</string>
+    <string name="module_none">Aucune</string>
+    <string name="module_empty_state_title">Aucune donnée affichée</string>
+    <string name="module_empty_state_body">La structure native est prête. Les lectures et appels RPC seront activés après audit complet de l’export SQL, des signatures et des droits d’exécution.</string>
+
+    <!-- Profile / Settings -->
+    <string name="settings_title">Profil et paramètres</string>
+    <string name="settings_account_section">Compte</string>
+    <string name="settings_user_email">Adresse e-mail</string>
+    <string name="settings_user_id">Identifiant utilisateur</string>
+    <string name="settings_not_signed_in">Non connecté</string>
+    <string name="settings_preferences_section">Préférences</string>
+    <string name="settings_backend_section">État du serveur</string>
+    <string name="settings_supabase_status">Configuration Supabase</string>
+    <string name="settings_schema_audit_status">Audit du schéma et des droits</string>
+    <string name="settings_schema_audit_pending">En attente de l’export SQL</string>
+    <string name="settings_security_note">Les jetons de session sont chiffrés via Android Keystore avec sauvegarde cloud désactivée. Aucune clé privée n’est embarquée.</string>
+
+    <!-- Errors -->
+    <string name="error_network">Impossible de joindre le serveur. Vérifiez votre connexion Internet.</string>
+    <string name="error_unauthorized">Identifiants invalides ou accès non autorisé.</string>
+    <string name="error_session_expired">Votre session a expiré. Veuillez vous reconnecter.</string>
+    <string name="error_forbidden">Action refusée par les politiques de sécurité (RLS).</string>
+    <string name="error_config_missing">La configuration serveur est manquante dans local.properties.</string>
+    <string name="error_validation">Veuillez vérifier les champs saisis.</string>
+    <string name="error_duplicate">Opération potentiellement dupliquée bloquée par sécurité.</string>
+    <string name="error_schema_pending">Opération en attente d’audit complet du schéma et des droits.</string>
+    <string name="error_server">Le serveur a retourné une erreur lors du traitement.</string>
+    <string name="error_unknown">Une erreur inattendue s’est produite. Veuillez réessayer.</string>
+    <string name="error_weak_password">Mot de passe trop faible. Choisissez-en un plus robuste.</string>
+    <string name="error_email_not_confirmed">Votre adresse e-mail n’est pas encore confirmée.</string>
+    <string name="error_invalid_credentials">Adresse e-mail ou mot de passe incorrect.</string>
+    <string name="error_user_exists">Un compte existe déjà avec cette adresse e-mail.</string>
+</resources>

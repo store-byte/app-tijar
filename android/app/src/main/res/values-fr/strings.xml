@@ -166,4 +166,13 @@
     <string name="error_email_not_confirmed">Votre adresse e-mail n’est pas encore confirmée.</string>
     <string name="error_invalid_credentials">Adresse e-mail ou mot de passe incorrect.</string>
     <string name="error_user_exists">Un compte existe déjà avec cette adresse e-mail.</string>
+    <string name="products_no_business">Aucun commerce n’est associé à ce compte.</string>
+    <string name="products_choose_business">Choisir le commerce</string>
+    <string name="products_empty">Aucun produit actif dans ce commerce pour le moment.</string>
+    <string name="products_count">Nombre de produits : %1$d</string>
+    <string name="products_barcode">Code-barres : %1$s</string>
+    <string name="products_stock">Stock : %1$.2f %2$s</string>
+    <string name="products_price">Prix de vente : %1$.2f</string>
+    <string name="products_low_stock">Le stock a atteint ou est inférieur au seuil minimal</string>
+    <string name="action_retry">Réessayer</string>
 </resources>

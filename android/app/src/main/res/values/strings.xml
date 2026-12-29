@@ -174,5 +174,4 @@
     <string name="products_stock">المخزون: %1$.2f %2$s</string>
     <string name="products_price">ثمن البيع: %1$.2f</string>
     <string name="products_low_stock">المخزون وصل إلى الحد الأدنى أو أقل</string>
-    <string name="action_retry">إعادة المحاولة</string>
 </resources>

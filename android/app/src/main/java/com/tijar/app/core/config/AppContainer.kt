@@ -28,5 +28,5 @@ class AppContainer(context: Context) {
 
     val preferencesRepository: PreferencesRepository = PreferencesRepositoryImpl(appContext)
     val authRepository: AuthRepository = AuthRepositoryImpl(supabaseClient)
-    val businessRepository: BusinessRepository = BusinessRepositoryImpl()
+    val businessRepository: BusinessRepository = BusinessRepositoryImpl(supabaseClient)
 }

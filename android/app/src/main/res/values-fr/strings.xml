@@ -78,6 +78,9 @@
 
     <!-- Dashboard -->
     <string name="dashboard_title">Tableau de bord</string>
+    <string name="dashboard_overview_title">Vue d’ensemble</string>
+    <string name="dashboard_data_connecting_title">Préparation des données réelles</string>
+    <string name="dashboard_data_connecting_body">Aucune valeur fictive ne sera affichée. Vos indicateurs apparaîtront ici après la connexion et la validation des sources de données.</string>
     <string name="dashboard_subtitle">Vue réelle issue de la base de données</string>
     <string name="dashboard_audit_banner_title">Fondation — Phase 2</string>
     <string name="dashboard_audit_banner_body">Aucun chiffre n’est affiché afin d’éviter toute donnée simulée. Les requêtes réelles seront activées après vérification du schéma et des droits d’exécution.</string>
@@ -132,6 +135,7 @@
     <string name="module_rpcs_section">Fonctions RPC associées</string>
     <string name="module_none">Aucune</string>
     <string name="module_empty_state_title">Aucune donnée affichée</string>
+    <string name="module_activation_message">Ce module est en cours d’activation et de connexion à la base de données. Aucune donnée fictive ni opération incomplète ne sera présentée comme réelle.</string>
     <string name="module_empty_state_body">La structure native est prête. Les lectures et appels RPC seront activés après audit complet de l’export SQL, des signatures et des droits d’exécution.</string>
 
     <!-- Profile / Settings -->

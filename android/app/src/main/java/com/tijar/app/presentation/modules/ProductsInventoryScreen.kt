@@ -10,6 +10,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -18,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,6 +36,7 @@ import com.tijar.app.domain.repository.BusinessSummary
 import com.tijar.app.domain.repository.ProductRepository
 import com.tijar.app.domain.repository.ProductSummary
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -46,6 +51,16 @@ fun ProductsInventoryScreen(
     var loadingProducts by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var retry by remember { mutableStateOf(0) }
+    var productName by remember { mutableStateOf("") }
+    var barcode by remember { mutableStateOf("") }
+    var purchasePrice by remember { mutableStateOf("") }
+    var sellingPrice by remember { mutableStateOf("") }
+    var stock by remember { mutableStateOf("0") }
+    var minimumStock by remember { mutableStateOf("0") }
+    var unit by remember { mutableStateOf("piece") }
+    val scope = rememberCoroutineScope()
+    var saving by remember { mutableStateOf(false) }
+    var saveMessage by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(businessRepository, retry) {
         loadingBusinesses = true
@@ -100,6 +115,53 @@ fun ProductsInventoryScreen(
                 }
                 else -> {
                     selectedBusiness?.let { Text(it.displayName, style = MaterialTheme.typography.titleMedium) }
+                    OutlinedCard(modifier = Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                            Text(stringResource(R.string.products_add_title), style = MaterialTheme.typography.titleMedium)
+                            OutlinedTextField(productName, { productName = it }, modifier = Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.products_name)) }, singleLine = true)
+                            OutlinedTextField(barcode, { barcode = it }, modifier = Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.products_barcode_input)) }, singleLine = true)
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                OutlinedTextField(purchasePrice, { purchasePrice = it }, modifier = Modifier.weight(1f), label = { Text(stringResource(R.string.products_purchase_price)) }, singleLine = true)
+                                OutlinedTextField(sellingPrice, { sellingPrice = it }, modifier = Modifier.weight(1f), label = { Text(stringResource(R.string.products_selling_price)) }, singleLine = true)
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                OutlinedTextField(stock, { stock = it }, modifier = Modifier.weight(1f), label = { Text(stringResource(R.string.products_stock_input)) }, singleLine = true)
+                                OutlinedTextField(minimumStock, { minimumStock = it }, modifier = Modifier.weight(1f), label = { Text(stringResource(R.string.products_min_stock)) }, singleLine = true)
+                            }
+                            OutlinedTextField(unit, { unit = it }, modifier = Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.products_unit)) }, singleLine = true)
+                            saveMessage?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+                            Button(
+                                onClick = {
+                                    val businessId = selectedBusiness?.id ?: return@Button
+                                    val buy = purchasePrice.toDoubleOrNull()
+                                    val sell = sellingPrice.toDoubleOrNull()
+                                    val qty = stock.toDoubleOrNull()
+                                    val minQty = minimumStock.toDoubleOrNull()
+                                    if (productName.isBlank() || buy == null || sell == null || qty == null || minQty == null || unit.isBlank() ||
+                                        buy < 0 || sell < 0 || qty < 0 || minQty < 0
+                                    ) {
+                                        saveMessage = "Check the product fields and numeric values."
+                                    } else {
+                                        saving = true
+                                        saveMessage = null
+                                        scope.launch {
+                                            val result = productRepository.createProduct(businessId, productName, barcode, buy, sell, qty, minQty, unit)
+                                            saving = false
+                                            result.fold(
+                                                onSuccess = {
+                                                    productName = ""; barcode = ""; purchasePrice = ""; sellingPrice = ""; stock = "0"; minimumStock = "0"; unit = "piece"
+                                                    retry += 1
+                                                },
+                                                onFailure = { saveMessage = it.message ?: "Save failed" }
+                                            )
+                                        }
+                                    }
+                                },
+                                enabled = !saving,
+                                modifier = Modifier.fillMaxWidth()
+                            ) { Text(if (saving) stringResource(R.string.loading) else stringResource(R.string.products_add_button)) }
+                        }
+                    }
                     error?.let {
                         Text(it, color = MaterialTheme.colorScheme.error)
                         TextButton(onClick = { retry += 1 }) { Text(stringResource(R.string.action_retry)) }

@@ -7,7 +7,6 @@ import com.tijar.app.domain.repository.ProductRepository
 import com.tijar.app.domain.repository.ProductSummary
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.postgrest.from
-import io.github.jan.supabase.postgrest.query.Columns
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

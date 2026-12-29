@@ -53,12 +53,13 @@ private data class QuickAction(
 )
 
 private val quickActions = listOf(
-    QuickAction(TijarModuleId.SALES_INVOICES, R.string.module_sales_title, R.string.module_sales_desc, Icons.Outlined.PointOfSale),
-    QuickAction(TijarModuleId.PRODUCTS_INVENTORY, R.string.module_products_title, R.string.module_products_desc, Icons.Outlined.Inventory2),
-    QuickAction(TijarModuleId.PURCHASES_SUPPLIERS, R.string.module_purchases_title, R.string.module_purchases_desc, Icons.Outlined.ShoppingCart),
-    QuickAction(TijarModuleId.CUSTOMERS_DEBTS, R.string.module_customers_debts_title, R.string.module_customers_debts_desc, Icons.Outlined.People),
-    QuickAction(TijarModuleId.EXPENSES_CATEGORIES, R.string.module_expenses_title, R.string.module_expenses_desc, Icons.Outlined.AccountBalanceWallet),
-    QuickAction(TijarModuleId.REPORTS_PDF, R.string.module_reports_title, R.string.module_reports_desc, Icons.Outlined.Assessment)
+    QuickAction(
+        TijarModuleId.PRODUCTS_INVENTORY,
+        R.string.module_products_title,
+        R.string.dashboard_products_ready_desc,
+        Icons.Outlined.Inventory2
+    )
+
 )
 
 @Composable
@@ -69,14 +70,14 @@ fun DashboardScreen(
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 28.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp)
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(Brush.linearGradient(listOf(Navy900, Navy800)))
-                    .padding(start = 22.dp, end = 22.dp, top = 26.dp, bottom = 28.dp)
+                    .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 22.dp)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -101,7 +102,7 @@ fun DashboardScreen(
                     Text(
                         text = stringResource(R.string.dashboard_title),
                         color = Color.White,
-                        style = MaterialTheme.typography.headlineMedium,
+                        style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold
                     )
                     Text(

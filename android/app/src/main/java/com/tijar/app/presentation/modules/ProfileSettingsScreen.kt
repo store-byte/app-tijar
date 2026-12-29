@@ -70,12 +70,6 @@ fun ProfileSettingsScreen(
                         label = stringResource(R.string.settings_user_email),
                         value = currentUser?.email ?: stringResource(R.string.settings_not_signed_in)
                     )
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
-                    SettingsKeyValueRow(
-                        label = stringResource(R.string.settings_user_id),
-                        value = currentUser?.id ?: stringResource(R.string.value_unavailable),
-                        monospaceValue = currentUser != null
-                    )
                     if (currentUser != null) {
                         Spacer(modifier = Modifier.height(14.dp))
                         OutlinedButton(

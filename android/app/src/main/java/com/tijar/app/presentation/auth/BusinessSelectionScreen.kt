@@ -4,10 +4,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -15,7 +13,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Storefront
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Material3
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -32,7 +29,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.tijar.app.R
-import com.tijar.app.core.error.AppErrorException
 import com.tijar.app.domain.repository.BusinessRepository
 import com.tijar.app.domain.repository.BusinessSummary
 import com.tijar.app.presentation.components.TijarEmptyState
@@ -47,20 +43,17 @@ fun BusinessSelectionScreen(
     var businesses by remember { mutableStateOf<List<BusinessSummary>>(emptyList()) }
     var selectedBusiness by remember { mutableStateOf<BusinessSummary?>(null) }
     var isLoading by remember { mutableStateOf(true) }
-    var errorMessage by remember { mutableStateOf<String?>(null) }
+    var hasError by remember { mutableStateOf(false) }
+    var reloadKey by remember { mutableStateOf(0) }
 
-    LaunchedEffect(businessRepository) {
+    LaunchedEffect(businessRepository, reloadKey) {
         isLoading = true
-        errorMessage = null
+        hasError = false
         businessRepository.fetchOwnedBusinesses().fold(
             onSuccess = { businesses = it },
             onFailure = { error ->
                 if (error is CancellationException) throw error
-                errorMessage = if (error is AppErrorException) {
-                    error.appError.messageResId.toString()
-                } else {
-                    "Unable to load businesses. Please try again."
-                }
+                hasError = true
             }
         )
         isLoading = false
@@ -101,12 +94,17 @@ fun BusinessSelectionScreen(
                         CircularProgressIndicator()
                     }
                 }
-                errorMessage != null -> {
-                    Text(
-                        text = "Could not load your businesses. Check your connection and try again.",
-                        color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodyMedium
-                    )
+                hasError -> {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            text = "Could not load your businesses. Check your connection and try again.",
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        androidx.compose.material3.TextButton(onClick = { reloadKey += 1 }) {
+                            Text("Retry")
+                        }
+                    }
                 }
                 businesses.isEmpty() -> {
                     TijarEmptyState(

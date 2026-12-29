@@ -45,6 +45,7 @@ import com.tijar.app.presentation.modules.DashboardScreen
 import com.tijar.app.presentation.modules.ModuleShellScreen
 import com.tijar.app.presentation.modules.ModulesHubScreen
 import com.tijar.app.presentation.modules.ProfileSettingsScreen
+import com.tijar.app.presentation.modules.ProductsInventoryScreen
 
 @Composable
 fun TijarRootNavigation(
@@ -229,9 +230,10 @@ private fun MainAppNavGraph(
                 )
             }
             composable(TijarRoutes.PRODUCTS) {
-                ModuleShellScreen(
-                    descriptor = TijarModulesCatalog.findById(TijarModuleId.PRODUCTS_INVENTORY),
-                    showBackButton = false
+                val app = androidx.compose.ui.platform.LocalContext.current.applicationContext as TijarApplication
+                ProductsInventoryScreen(
+                    businessRepository = app.container.businessRepository,
+                    productRepository = app.container.productRepository
                 )
             }
             composable(TijarRoutes.MODULES) {

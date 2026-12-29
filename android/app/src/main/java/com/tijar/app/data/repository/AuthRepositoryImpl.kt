@@ -104,10 +104,12 @@ class AuthRepositoryImpl(
             )
 
         return try {
-            client.auth.signUpWith(Email) {
+            client.auth.signUpWith(
+                Email,
+                redirectUrl = AUTH_REDIRECT_URL
+            ) {
                 this.email = email.trim()
                 this.password = password
-                this.redirectUrl = AUTH_REDIRECT_URL
             }
 
             val activeUser = client.auth.currentUserOrNull()

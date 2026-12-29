@@ -170,6 +170,15 @@
     <string name="products_no_business">Aucun commerce n’est associé à ce compte.</string>
     <string name="products_choose_business">Choisir le commerce</string>
     <string name="products_empty">Aucun produit actif dans ce commerce pour le moment.</string>
+    <string name="products_add_title">Ajouter un produit</string>
+    <string name="products_name">Nom du produit</string>
+    <string name="products_barcode_input">Code-barres (facultatif)</string>
+    <string name="products_purchase_price">Prix d’achat</string>
+    <string name="products_selling_price">Prix de vente</string>
+    <string name="products_stock_input">Quantité</string>
+    <string name="products_min_stock">Stock minimum</string>
+    <string name="products_unit">Unité</string>
+    <string name="products_add_button">Enregistrer le produit</string>
     <string name="products_count">Nombre de produits : %1$d</string>
     <string name="products_barcode">Code-barres : %1$s</string>
     <string name="products_stock">Stock : %1$.2f %2$s</string>

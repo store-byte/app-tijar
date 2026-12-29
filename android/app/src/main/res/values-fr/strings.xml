@@ -92,7 +92,8 @@
     <string name="kpi_supplier_debts">Dettes fournisseurs</string>
     <string name="kpi_expenses">Dépenses</string>
     <string name="kpi_income">Revenus</string>
-    <string name="dashboard_quick_access">Accès rapide</string>
+    <string name="dashboard_quick_access">Module actuellement disponible</string>
+    <string name="dashboard_products_ready_desc">Consulter les produits actifs, les quantités et les prix depuis la base de données.</string>
     <string name="dashboard_recent_title">Transactions récentes</string>
     <string name="dashboard_recent_empty">Aucune transaction affichée pour l’instant. Les données réelles apparaîtront après validation des requêtes.</string>
 

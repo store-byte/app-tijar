@@ -170,6 +170,15 @@
     <string name="products_no_business">لا يوجد نشاط تجاري مرتبط بهذا الحساب.</string>
     <string name="products_choose_business">اختر النشاط التجاري</string>
     <string name="products_empty">لا توجد منتجات نشطة في هذا النشاط حالياً.</string>
+    <string name="products_add_title">إضافة منتج</string>
+    <string name="products_name">اسم المنتج</string>
+    <string name="products_barcode_input">الباركود (اختياري)</string>
+    <string name="products_purchase_price">ثمن الشراء</string>
+    <string name="products_selling_price">ثمن البيع</string>
+    <string name="products_stock_input">الكمية</string>
+    <string name="products_min_stock">الحد الأدنى للمخزون</string>
+    <string name="products_unit">الوحدة</string>
+    <string name="products_add_button">حفظ المنتج</string>
     <string name="products_count">عدد المنتجات: %1$d</string>
     <string name="products_barcode">الباركود: %1$s</string>
     <string name="products_stock">المخزون: %1$.2f %2$s</string>

@@ -10,6 +10,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -21,12 +25,14 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.tijar.app.R
+import com.tijar.app.TijarApplication
 import com.tijar.app.core.localization.AppLanguage
 import com.tijar.app.domain.model.AuthUser
 import com.tijar.app.domain.model.SessionState
 import com.tijar.app.domain.model.ThemeMode
 import com.tijar.app.domain.model.TijarModuleId
 import com.tijar.app.domain.model.TijarModulesCatalog
+import com.tijar.app.domain.repository.BusinessSummary
 import com.tijar.app.presentation.auth.AuthUiState
 import com.tijar.app.presentation.auth.AuthViewModel
 import com.tijar.app.presentation.auth.BusinessSelectionScreen
@@ -52,14 +58,10 @@ fun TijarRootNavigation(
 ) {
     when (sessionState) {
         is SessionState.Initializing -> {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 TijarLoadingState(message = stringResource(R.string.auth_initializing))
             }
         }
-
         is SessionState.SessionExpired -> {
             SessionExpiredScreen(
                 isLoading = authUiState.isLoading,
@@ -68,9 +70,7 @@ fun TijarRootNavigation(
                 onSignOutToLogin = authViewModel::signOut
             )
         }
-
-        is SessionState.NotAuthenticated,
-        is SessionState.Unconfigured -> {
+        is SessionState.NotAuthenticated, is SessionState.Unconfigured -> {
             AuthNavGraph(
                 uiState = authUiState,
                 authViewModel = authViewModel,
@@ -78,7 +78,6 @@ fun TijarRootNavigation(
                 onSelectLanguage = onSelectLanguage
             )
         }
-
         is SessionState.Authenticated -> {
             MainAppNavGraph(
                 currentUser = sessionState.user,
@@ -101,11 +100,7 @@ private fun AuthNavGraph(
     onSelectLanguage: (AppLanguage) -> Unit
 ) {
     val navController = rememberNavController()
-
-    NavHost(
-        navController = navController,
-        startDestination = TijarRoutes.LOGIN
-    ) {
+    NavHost(navController = navController, startDestination = TijarRoutes.LOGIN) {
         composable(TijarRoutes.LOGIN) {
             LoginScreen(
                 uiState = uiState,
@@ -124,7 +119,6 @@ private fun AuthNavGraph(
                 }
             )
         }
-
         composable(TijarRoutes.SIGN_UP) {
             SignUpScreen(
                 uiState = uiState,
@@ -140,7 +134,6 @@ private fun AuthNavGraph(
                 }
             )
         }
-
         composable(TijarRoutes.FORGOT_PASSWORD) {
             ForgotPasswordScreen(
                 uiState = uiState,
@@ -171,6 +164,7 @@ private fun MainAppNavGraph(
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
     val showBottomBar = MainTab.entries.any { it.route == currentRoute }
+    var selectedBusiness by remember { mutableStateOf<BusinessSummary?>(null) }
 
     val navigateToModule: (TijarModuleId) -> Unit = { moduleId ->
         when (moduleId) {
@@ -211,40 +205,38 @@ private fun MainAppNavGraph(
             modifier = Modifier.padding(innerPadding)
         ) {
             composable(TijarRoutes.BUSINESS_SELECTION) {
+                val app = androidx.compose.ui.platform.LocalContext.current.applicationContext as TijarApplication
                 BusinessSelectionScreen(
-                    onContinueToOverview = {
+                    businessRepository = app.container.businessRepository,
+                    onBusinessSelected = { business ->
+                        selectedBusiness = business
                         navController.navigate(TijarRoutes.DASHBOARD) {
                             popUpTo(TijarRoutes.BUSINESS_SELECTION) { inclusive = true }
                         }
                     }
                 )
             }
-
             composable(TijarRoutes.DASHBOARD) {
                 DashboardScreen(
-                    userEmail = currentUser.email,
+                    userEmail = selectedBusiness?.displayName ?: currentUser.email,
                     onOpenModule = navigateToModule
                 )
             }
-
             composable(TijarRoutes.SALES) {
                 ModuleShellScreen(
                     descriptor = TijarModulesCatalog.findById(TijarModuleId.SALES_INVOICES),
                     showBackButton = false
                 )
             }
-
             composable(TijarRoutes.PRODUCTS) {
                 ModuleShellScreen(
                     descriptor = TijarModulesCatalog.findById(TijarModuleId.PRODUCTS_INVENTORY),
                     showBackButton = false
                 )
             }
-
             composable(TijarRoutes.MODULES) {
                 ModulesHubScreen(onOpenModule = navigateToModule)
             }
-
             composable(TijarRoutes.SETTINGS) {
                 ProfileSettingsScreen(
                     currentUser = currentUser,
@@ -256,7 +248,6 @@ private fun MainAppNavGraph(
                     onSignOut = onSignOut
                 )
             }
-
             composable(
                 route = TijarRoutes.MODULE_DETAIL_PATTERN,
                 arguments = listOf(navArgument("moduleId") { type = NavType.StringType })

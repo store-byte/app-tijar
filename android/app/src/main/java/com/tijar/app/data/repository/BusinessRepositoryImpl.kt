@@ -2,19 +2,55 @@ package com.tijar.app.data.repository
 
 import com.tijar.app.core.error.AppError
 import com.tijar.app.core.error.AppErrorException
-import com.tijar.app.data.remote.BackendContractRegistry
+import com.tijar.app.core.error.ErrorMapper
 import com.tijar.app.domain.repository.BusinessRepository
 import com.tijar.app.domain.repository.BusinessSummary
+import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.auth.auth
+import io.github.jan.supabase.postgrest.from
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
 /**
- * Intentionally blocked from querying `businesses` / `profiles` until the actual
- * SQL schema export is audited and exact column names + RLS policies are verified.
+ * Loads only businesses owned by the currently authenticated user.
+ * The owner_id predicate is explicit even though the table is also protected by RLS.
  */
-class BusinessRepositoryImpl : BusinessRepository {
+class BusinessRepositoryImpl(
+    private val supabaseClient: SupabaseClient?
+) : BusinessRepository {
+
     override suspend fun fetchOwnedBusinesses(): Result<List<BusinessSummary>> {
-        if (!BackendContractRegistry.SCHEMA_AUDIT_COMPLETE) {
-            return Result.failure(AppErrorException(AppError.BackendSchemaPending))
+        val client = supabaseClient
+            ?: return Result.failure(AppErrorException(AppError.ConfigurationMissing))
+
+        val userId = client.auth.currentUserOrNull()?.id
+            ?: return Result.failure(AppErrorException(AppError.Unauthorized))
+
+        return try {
+            val rows = client.from("businesses")
+                .select {
+                    filter {
+                        eq("owner_id", userId)
+                    }
+                }
+                .decodeList<BusinessRow>()
+
+            Result.success(
+                rows.map { row ->
+                    BusinessSummary(
+                        id = row.id,
+                        displayName = row.businessName.ifBlank { "Business" }
+                    )
+                }
+            )
+        } catch (throwable: Throwable) {
+            Result.failure(AppErrorException(ErrorMapper.map(throwable)))
         }
-        return Result.success(emptyList())
     }
+
+    @Serializable
+    private data class BusinessRow(
+        val id: String,
+        @SerialName("business_name") val businessName: String
+    )
 }

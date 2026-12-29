@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - 'fix/**'
     paths:
       - "android/**"
       - ".github/workflows/android-build.yml"

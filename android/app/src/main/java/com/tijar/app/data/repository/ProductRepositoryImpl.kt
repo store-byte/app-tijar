@@ -49,7 +49,7 @@ class ProductRepositoryImpl(private val supabaseClient: SupabaseClient?) : Produ
             sellingPrice < 0 || minimumStockQuantity < 0 || unit.isBlank()
         ) return Result.failure(AppErrorException(AppError.Validation))
         return try {
-            client.rpc("update_product", buildJsonObject {
+            client.postgrest.rpc("update_product", buildJsonObject {
                 put("p_business_id", businessId)
                 put("p_product_id", productId)
                 put("p_category_id", null as String?)
@@ -71,7 +71,7 @@ class ProductRepositoryImpl(private val supabaseClient: SupabaseClient?) : Produ
         val client = supabaseClient ?: return Result.failure(AppErrorException(AppError.ConfigurationMissing))
         if (businessId.isBlank() || productId.isBlank()) return Result.failure(AppErrorException(AppError.Validation))
         return try {
-            client.rpc("archive_product", buildJsonObject {
+            client.postgrest.rpc("archive_product", buildJsonObject {
                 put("p_business_id", businessId)
                 put("p_product_id", productId)
             })
@@ -93,7 +93,7 @@ class ProductRepositoryImpl(private val supabaseClient: SupabaseClient?) : Produ
             quantity <= 0 || !quantity.isFinite()
         ) return Result.failure(AppErrorException(AppError.Validation))
         return try {
-            client.rpc("adjust_stock", buildJsonObject {
+            client.postgrest.rpc("adjust_stock", buildJsonObject {
                 put("p_business_id", businessId)
                 put("p_product_id", productId)
                 put("p_movement_type", movementType)
@@ -122,7 +122,7 @@ class ProductRepositoryImpl(private val supabaseClient: SupabaseClient?) : Produ
             stockQuantity < 0 || minimumStockQuantity < 0 || unit.isBlank()
         ) return Result.failure(AppErrorException(AppError.Validation))
         return try {
-            val created = client.rpc(
+            val created = client.postgrest.rpc(
                 "create_product",
                 buildJsonObject {
                     put("p_business_id", businessId)
@@ -144,7 +144,7 @@ class ProductRepositoryImpl(private val supabaseClient: SupabaseClient?) : Produ
                     is kotlinx.serialization.json.JsonPrimitive -> createdJson.content
                     else -> null
                 } ?: throw IllegalStateException("Product creation did not return a product id.")
-                client.rpc(
+                client.postgrest.rpc(
                     "adjust_stock",
                     buildJsonObject {
                         put("p_business_id", businessId)

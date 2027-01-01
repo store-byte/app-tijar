@@ -78,6 +78,9 @@
 
     <!-- Dashboard -->
     <string name="dashboard_title">لوحة التحكم</string>
+    <string name="dashboard_overview_title">نظرة عامة</string>
+    <string name="dashboard_data_connecting_title">جاري تجهيز البيانات الحقيقية</string>
+    <string name="dashboard_data_connecting_body">لن نعرض أرقاماً تجريبية. ستظهر مؤشرات نشاطك هنا بعد ربط مصادر البيانات والتحقق منها.</string>
     <string name="dashboard_subtitle">ملخص النشاط الفعلي من قاعدة البيانات</string>
     <string name="dashboard_audit_banner_title">وضع التأسيس — المرحلة 2</string>
     <string name="dashboard_audit_banner_body">الأرقام غير معروضة حالياً لتفادي أي بيانات وهمية. سيتم ربط الاستعلامات الحقيقية فور التحقق من تصدير المخطط وصلاحيات الدوال.</string>
@@ -89,7 +92,8 @@
     <string name="kpi_supplier_debts">ديون الموردين</string>
     <string name="kpi_expenses">المصاريف</string>
     <string name="kpi_income">المداخيل</string>
-    <string name="dashboard_quick_access">الوصول السريع</string>
+    <string name="dashboard_quick_access">الوحدة المتاحة حالياً</string>
+    <string name="dashboard_products_ready_desc">عرض المنتجات النشطة ومتابعة الكميات والأسعار من قاعدة البيانات.</string>
     <string name="dashboard_recent_title">أحدث العمليات</string>
     <string name="dashboard_recent_empty">لا توجد عمليات معروضة بعد. ستظهر البيانات الفعلية هنا بعد ربط الاستعلامات الموثّقة.</string>
 
@@ -132,6 +136,7 @@
     <string name="module_rpcs_section">الدوال المرتبطة (RPC)</string>
     <string name="module_none">لا يوجد</string>
     <string name="module_empty_state_title">لا توجد بيانات معروضة حالياً</string>
+    <string name="module_activation_message">نعمل على تفعيل هذه الوحدة وربط عملياتها بقاعدة البيانات. لن يتم عرض بيانات وهمية أو حفظ عمليات غير مكتملة.</string>
     <string name="module_empty_state_body">هذا الإطار المعماري حقيقي وجاهز للربط. سيتم تفعيل القراءة والتنفيذ بعد مراجعة تصدير مخطط قاعدة البيانات والتأكد من أسماء الأعمدة ومعاملات الدوال وصلاحيات التنفيذ.</string>
 
     <!-- Profile / Settings -->
@@ -162,4 +167,21 @@
     <string name="error_email_not_confirmed">لم يتم تأكيد البريد الإلكتروني بعد.</string>
     <string name="error_invalid_credentials">البريد الإلكتروني أو كلمة المرور غير صحيحة.</string>
     <string name="error_user_exists">هذا البريد الإلكتروني مسجّل بالفعل.</string>
+    <string name="products_no_business">لا يوجد نشاط تجاري مرتبط بهذا الحساب.</string>
+    <string name="products_choose_business">اختر النشاط التجاري</string>
+    <string name="products_empty">لا توجد منتجات نشطة في هذا النشاط حالياً.</string>
+    <string name="products_add_title">إضافة منتج</string>
+    <string name="products_name">اسم المنتج</string>
+    <string name="products_barcode_input">الباركود (اختياري)</string>
+    <string name="products_purchase_price">ثمن الشراء</string>
+    <string name="products_selling_price">ثمن البيع</string>
+    <string name="products_stock_input">الكمية</string>
+    <string name="products_min_stock">الحد الأدنى للمخزون</string>
+    <string name="products_unit">الوحدة</string>
+    <string name="products_add_button">حفظ المنتج</string>
+    <string name="products_count">عدد المنتجات: %1$d</string>
+    <string name="products_barcode">الباركود: %1$s</string>
+    <string name="products_stock">المخزون: %1$.2f %2$s</string>
+    <string name="products_price">ثمن البيع: %1$.2f</string>
+    <string name="products_low_stock">المخزون وصل إلى الحد الأدنى أو أقل</string>
 </resources>

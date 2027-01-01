@@ -78,6 +78,9 @@
 
     <!-- Dashboard -->
     <string name="dashboard_title">Tableau de bord</string>
+    <string name="dashboard_overview_title">Vue d’ensemble</string>
+    <string name="dashboard_data_connecting_title">Préparation des données réelles</string>
+    <string name="dashboard_data_connecting_body">Aucune valeur fictive ne sera affichée. Vos indicateurs apparaîtront ici après la connexion et la validation des sources de données.</string>
     <string name="dashboard_subtitle">Vue réelle issue de la base de données</string>
     <string name="dashboard_audit_banner_title">Fondation — Phase 2</string>
     <string name="dashboard_audit_banner_body">Aucun chiffre n’est affiché afin d’éviter toute donnée simulée. Les requêtes réelles seront activées après vérification du schéma et des droits d’exécution.</string>
@@ -89,7 +92,8 @@
     <string name="kpi_supplier_debts">Dettes fournisseurs</string>
     <string name="kpi_expenses">Dépenses</string>
     <string name="kpi_income">Revenus</string>
-    <string name="dashboard_quick_access">Accès rapide</string>
+    <string name="dashboard_quick_access">Module actuellement disponible</string>
+    <string name="dashboard_products_ready_desc">Consulter les produits actifs, les quantités et les prix depuis la base de données.</string>
     <string name="dashboard_recent_title">Transactions récentes</string>
     <string name="dashboard_recent_empty">Aucune transaction affichée pour l’instant. Les données réelles apparaîtront après validation des requêtes.</string>
 
@@ -132,6 +136,7 @@
     <string name="module_rpcs_section">Fonctions RPC associées</string>
     <string name="module_none">Aucune</string>
     <string name="module_empty_state_title">Aucune donnée affichée</string>
+    <string name="module_activation_message">Ce module est en cours d’activation et de connexion à la base de données. Aucune donnée fictive ni opération incomplète ne sera présentée comme réelle.</string>
     <string name="module_empty_state_body">La structure native est prête. Les lectures et appels RPC seront activés après audit complet de l’export SQL, des signatures et des droits d’exécution.</string>
 
     <!-- Profile / Settings -->
@@ -162,4 +167,21 @@
     <string name="error_email_not_confirmed">Votre adresse e-mail n’est pas encore confirmée.</string>
     <string name="error_invalid_credentials">Adresse e-mail ou mot de passe incorrect.</string>
     <string name="error_user_exists">Un compte existe déjà avec cette adresse e-mail.</string>
+    <string name="products_no_business">Aucun commerce n’est associé à ce compte.</string>
+    <string name="products_choose_business">Choisir le commerce</string>
+    <string name="products_empty">Aucun produit actif dans ce commerce pour le moment.</string>
+    <string name="products_add_title">Ajouter un produit</string>
+    <string name="products_name">Nom du produit</string>
+    <string name="products_barcode_input">Code-barres (facultatif)</string>
+    <string name="products_purchase_price">Prix d’achat</string>
+    <string name="products_selling_price">Prix de vente</string>
+    <string name="products_stock_input">Quantité</string>
+    <string name="products_min_stock">Stock minimum</string>
+    <string name="products_unit">Unité</string>
+    <string name="products_add_button">Enregistrer le produit</string>
+    <string name="products_count">Nombre de produits : %1$d</string>
+    <string name="products_barcode">Code-barres : %1$s</string>
+    <string name="products_stock">Stock : %1$.2f %2$s</string>
+    <string name="products_price">Prix de vente : %1$.2f</string>
+    <string name="products_low_stock">Le stock a atteint ou est inférieur au seuil minimal</string>
 </resources>

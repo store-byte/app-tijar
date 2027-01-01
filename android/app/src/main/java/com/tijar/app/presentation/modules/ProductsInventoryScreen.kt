@@ -214,7 +214,7 @@ fun ProductsInventoryScreen(
                                                 actionProduct = product
                                                 editName = product.name
                                                 editBarcode = product.barcode.orEmpty()
-                                                editBuy = ""
+                                                editBuy = product.purchasePrice.toString()
                                                 editSell = product.sellingPrice.toString()
                                                 editMinimum = product.minimumStockQuantity.toString()
                                                 editUnit = product.unit

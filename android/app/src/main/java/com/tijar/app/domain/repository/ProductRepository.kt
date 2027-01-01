@@ -1,6 +1,6 @@
 package com.tijar.app.domain.repository
 
-/** Product operations scoped to a business; backend RLS enforces tenant isolation. */
+/** Product operations scoped to a business; backend RLS remains the tenant boundary. */
 interface ProductRepository {
     suspend fun fetchActiveProducts(businessId: String): Result<List<ProductSummary>>
     suspend fun updateProduct(
@@ -31,6 +31,7 @@ data class ProductSummary(
     val id: String,
     val name: String,
     val barcode: String?,
+    val purchasePrice: Double,
     val sellingPrice: Double,
     val stockQuantity: Double,
     val minimumStockQuantity: Double,

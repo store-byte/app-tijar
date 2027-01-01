@@ -28,7 +28,7 @@ class ProductRepositoryImpl(private val supabaseClient: SupabaseClient?) : Produ
                 }
             }.decodeList<ProductRow>()
             Result.success(rows.map { row ->
-                ProductSummary(row.id, row.name, row.barcode, row.purchasePrice, row.sellingPrice, row.stockQuantity, row.minimumStockQuantity, row.unit)
+                ProductSummary(row.id, row.name, row.categoryId, row.barcode, row.description, row.purchasePrice, row.sellingPrice, row.stockQuantity, row.minimumStockQuantity, row.unit)
             })
         } catch (throwable: Throwable) {
             Result.failure(AppErrorException(ErrorMapper.map(throwable)))
@@ -38,6 +38,8 @@ class ProductRepositoryImpl(private val supabaseClient: SupabaseClient?) : Produ
     override suspend fun updateProduct(
         businessId: String,
         productId: String,
+        categoryId: String?,
+        description: String?,
         name: String,
         barcode: String?,
         purchasePrice: Double,
@@ -54,10 +56,10 @@ class ProductRepositoryImpl(private val supabaseClient: SupabaseClient?) : Produ
             client.postgrest.rpc("update_product", buildJsonObject {
                 put("p_business_id", businessId)
                 put("p_product_id", productId)
-                put("p_category_id", null as String?)
+                put("p_category_id", categoryId)
                 put("p_name", name.trim())
                 put("p_barcode", barcode?.trim()?.takeIf { it.isNotEmpty() })
-                put("p_description", null as String?)
+                put("p_description", description)
                 put("p_purchase_price", purchasePrice)
                 put("p_selling_price", sellingPrice)
                 put("p_min_stock_quantity", minimumStockQuantity)
@@ -168,7 +170,9 @@ class ProductRepositoryImpl(private val supabaseClient: SupabaseClient?) : Produ
     private data class ProductRow(
         val id: String,
         val name: String,
+        @SerialName("category_id") val categoryId: String? = null,
         val barcode: String? = null,
+        val description: String? = null,
         @SerialName("purchase_price") val purchasePrice: Double,
         @SerialName("selling_price") val sellingPrice: Double,
         @SerialName("stock_quantity") val stockQuantity: Double,

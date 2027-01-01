@@ -7,6 +7,9 @@ import com.tijar.app.domain.repository.ProductRepository
 import com.tijar.app.domain.repository.ProductSummary
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.postgrest.from
+import io.github.jan.supabase.postgrest.rpc
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -47,37 +50,44 @@ class ProductRepositoryImpl(private val supabaseClient: SupabaseClient?) : Produ
             stockQuantity < 0 || minimumStockQuantity < 0 || unit.isBlank()
         ) return Result.failure(AppErrorException(AppError.Validation))
         return try {
-            client.from("products").insert(
-                ProductInsert(
-                    businessId = businessId,
-                    name = name.trim(),
-                    barcode = barcode?.trim()?.takeIf { it.isNotEmpty() },
-                    purchasePrice = purchasePrice,
-                    sellingPrice = sellingPrice,
-                    stockQuantity = stockQuantity,
-                    minimumStockQuantity = minimumStockQuantity,
-                    unit = unit.trim(),
-                    isActive = true
-                )
+            val created = client.rpc(
+                "create_product",
+                buildJsonObject {
+                    put("p_business_id", businessId)
+                    put("p_category_id", null as String?)
+                    put("p_name", name.trim())
+                    put("p_barcode", barcode?.trim()?.takeIf { it.isNotEmpty() })
+                    put("p_description", null as String?)
+                    put("p_purchase_price", purchasePrice)
+                    put("p_selling_price", sellingPrice)
+                    put("p_min_stock_quantity", minimumStockQuantity)
+                    put("p_unit", unit.trim())
+                }
             )
+            if (stockQuantity > 0) {
+                val createdJson = kotlinx.serialization.json.Json.parseToJsonElement(created.data)
+                val productId = when (createdJson) {
+                    is kotlinx.serialization.json.JsonObject -> createdJson["id"]?.toString()?.trim('"')
+                        ?: createdJson["product_id"]?.toString()?.trim('"')
+                    is kotlinx.serialization.json.JsonPrimitive -> createdJson.content
+                    else -> null
+                } ?: throw IllegalStateException("Product creation did not return a product id.")
+                client.rpc(
+                    "adjust_stock",
+                    buildJsonObject {
+                        put("p_business_id", businessId)
+                        put("p_product_id", productId)
+                        put("p_movement_type", "initial")
+                        put("p_quantity", stockQuantity)
+                        put("p_note", "Initial stock")
+                    }
+                )
+            }
             Result.success(Unit)
         } catch (throwable: Throwable) {
             Result.failure(AppErrorException(ErrorMapper.map(throwable)))
         }
     }
-
-    @Serializable
-    private data class ProductInsert(
-        @SerialName("business_id") val businessId: String,
-        val name: String,
-        val barcode: String?,
-        @SerialName("purchase_price") val purchasePrice: Double,
-        @SerialName("selling_price") val sellingPrice: Double,
-        @SerialName("stock_quantity") val stockQuantity: Double,
-        @SerialName("min_stock_quantity") val minimumStockQuantity: Double,
-        val unit: String,
-        @SerialName("is_active") val isActive: Boolean
-    )
 
     @Serializable
     private data class ProductRow(

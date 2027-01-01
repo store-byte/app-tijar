@@ -28,7 +28,7 @@ class ProductRepositoryImpl(private val supabaseClient: SupabaseClient?) : Produ
                 }
             }.decodeList<ProductRow>()
             Result.success(rows.map { row ->
-                ProductSummary(row.id, row.name, row.barcode, row.sellingPrice, row.stockQuantity, row.minimumStockQuantity, row.unit)
+                ProductSummary(row.id, row.name, row.barcode, row.purchasePrice, row.sellingPrice, row.stockQuantity, row.minimumStockQuantity, row.unit)
             })
         } catch (throwable: Throwable) {
             Result.failure(AppErrorException(ErrorMapper.map(throwable)))
@@ -46,7 +46,8 @@ class ProductRepositoryImpl(private val supabaseClient: SupabaseClient?) : Produ
         unit: String
     ): Result<Unit> {
         val client = supabaseClient ?: return Result.failure(AppErrorException(AppError.ConfigurationMissing))
-        if (businessId.isBlank() || productId.isBlank() || name.isBlank() || purchasePrice < 0 ||
+        if (businessId.isBlank() || productId.isBlank() || name.isBlank() || !purchasePrice.isFinite() ||
+            !sellingPrice.isFinite() || !minimumStockQuantity.isFinite() || purchasePrice < 0 ||
             sellingPrice < 0 || minimumStockQuantity < 0 || unit.isBlank()
         ) return Result.failure(AppErrorException(AppError.Validation))
         return try {
@@ -119,8 +120,9 @@ class ProductRepositoryImpl(private val supabaseClient: SupabaseClient?) : Produ
     ): Result<Unit> {
         val client = supabaseClient
             ?: return Result.failure(AppErrorException(AppError.ConfigurationMissing))
-        if (businessId.isBlank() || name.isBlank() || purchasePrice < 0 || sellingPrice < 0 ||
-            stockQuantity < 0 || minimumStockQuantity < 0 || unit.isBlank()
+        if (businessId.isBlank() || name.isBlank() || !purchasePrice.isFinite() ||
+            !sellingPrice.isFinite() || !stockQuantity.isFinite() || !minimumStockQuantity.isFinite() ||
+            purchasePrice < 0 || sellingPrice < 0 || stockQuantity < 0 || minimumStockQuantity < 0 || unit.isBlank()
         ) return Result.failure(AppErrorException(AppError.Validation))
         return try {
             val created = client.postgrest.rpc(
@@ -167,6 +169,7 @@ class ProductRepositoryImpl(private val supabaseClient: SupabaseClient?) : Produ
         val id: String,
         val name: String,
         val barcode: String? = null,
+        @SerialName("purchase_price") val purchasePrice: Double,
         @SerialName("selling_price") val sellingPrice: Double,
         @SerialName("stock_quantity") val stockQuantity: Double,
         @SerialName("min_stock_quantity") val minimumStockQuantity: Double,

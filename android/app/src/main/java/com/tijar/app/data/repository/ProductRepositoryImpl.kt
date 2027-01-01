@@ -77,7 +77,7 @@ class ProductRepositoryImpl(private val supabaseClient: SupabaseClient?) : Produ
                     buildJsonObject {
                         put("p_business_id", businessId)
                         put("p_product_id", productId)
-                        put("p_movement_type", "initial")
+                        put("p_movement_type", "in")
                         put("p_quantity", stockQuantity)
                         put("p_note", "Initial stock")
                     }

@@ -34,6 +34,78 @@ class ProductRepositoryImpl(private val supabaseClient: SupabaseClient?) : Produ
         }
     }
 
+    override suspend fun updateProduct(
+        businessId: String,
+        productId: String,
+        name: String,
+        barcode: String?,
+        purchasePrice: Double,
+        sellingPrice: Double,
+        minimumStockQuantity: Double,
+        unit: String
+    ): Result<Unit> {
+        val client = supabaseClient ?: return Result.failure(AppErrorException(AppError.ConfigurationMissing))
+        if (businessId.isBlank() || productId.isBlank() || name.isBlank() || purchasePrice < 0 ||
+            sellingPrice < 0 || minimumStockQuantity < 0 || unit.isBlank()
+        ) return Result.failure(AppErrorException(AppError.Validation))
+        return try {
+            client.rpc("update_product", buildJsonObject {
+                put("p_business_id", businessId)
+                put("p_product_id", productId)
+                put("p_category_id", null as String?)
+                put("p_name", name.trim())
+                put("p_barcode", barcode?.trim()?.takeIf { it.isNotEmpty() })
+                put("p_description", null as String?)
+                put("p_purchase_price", purchasePrice)
+                put("p_selling_price", sellingPrice)
+                put("p_min_stock_quantity", minimumStockQuantity)
+                put("p_unit", unit.trim())
+            })
+            Result.success(Unit)
+        } catch (throwable: Throwable) {
+            Result.failure(AppErrorException(ErrorMapper.map(throwable)))
+        }
+    }
+
+    override suspend fun archiveProduct(businessId: String, productId: String): Result<Unit> {
+        val client = supabaseClient ?: return Result.failure(AppErrorException(AppError.ConfigurationMissing))
+        if (businessId.isBlank() || productId.isBlank()) return Result.failure(AppErrorException(AppError.Validation))
+        return try {
+            client.rpc("archive_product", buildJsonObject {
+                put("p_business_id", businessId)
+                put("p_product_id", productId)
+            })
+            Result.success(Unit)
+        } catch (throwable: Throwable) {
+            Result.failure(AppErrorException(ErrorMapper.map(throwable)))
+        }
+    }
+
+    override suspend fun adjustStock(
+        businessId: String,
+        productId: String,
+        movementType: String,
+        quantity: Double,
+        note: String?
+    ): Result<Unit> {
+        val client = supabaseClient ?: return Result.failure(AppErrorException(AppError.ConfigurationMissing))
+        if (businessId.isBlank() || productId.isBlank() || movementType !in setOf("in", "out") ||
+            quantity <= 0 || !quantity.isFinite()
+        ) return Result.failure(AppErrorException(AppError.Validation))
+        return try {
+            client.rpc("adjust_stock", buildJsonObject {
+                put("p_business_id", businessId)
+                put("p_product_id", productId)
+                put("p_movement_type", movementType)
+                put("p_quantity", quantity)
+                put("p_note", note?.trim()?.takeIf { it.isNotEmpty() })
+            })
+            Result.success(Unit)
+        } catch (throwable: Throwable) {
+            Result.failure(AppErrorException(ErrorMapper.map(throwable)))
+        }
+    }
+
     override suspend fun createProduct(
         businessId: String,
         name: String,

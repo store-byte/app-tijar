@@ -301,8 +301,8 @@ fun ProductsInventoryScreen(
                                     ) {
                                         Result.failure(IllegalArgumentException("Enter valid product details and purchase price."))
                                     } else productRepository.updateProduct(
-                                        businessId, selected.id, editName, editBarcode,
-                                        buy, sell, min, editUnit
+                                        businessId, selected.id, selected.categoryId, selected.description,
+                                        editName, editBarcode, buy, sell, min, editUnit
                                     )
                                 }
                                 ProductAction.STOCK_IN, ProductAction.STOCK_OUT -> {
